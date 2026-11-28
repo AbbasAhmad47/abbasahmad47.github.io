@@ -103,7 +103,7 @@ button, input, select, textarea { font: inherit; }
 .hero__photo > img { animation: drift 48s var(--ease-in-out) infinite alternate; }
 @keyframes drift { from { transform: scale(1.07) translateX(-1.6%); } to { transform: scale(1.07) translateX(1.6%); } }
 .hero__scrim { position: absolute; inset: 0; z-index: 2;
-  background: radial-gradient(ellipse 55% 60% at 18% 54%, color-mix(in oklab, var(--color-fog) 30%, transparent), transparent 75%),
+  background: linear-gradient(90deg, color-mix(in oklab, var(--color-shade) 44%, transparent), transparent 58%), radial-gradient(ellipse 55% 60% at 18% 54%, color-mix(in oklab, var(--color-fog) 30%, transparent), transparent 75%),
               linear-gradient(to bottom, color-mix(in oklab, var(--color-shade) 34%, transparent), transparent 34%, transparent 66%, var(--color-paper)); }
 .hero__in { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: var(--space-3xl); align-items: center; min-height: 100svh; padding-top: 120px; padding-bottom: var(--space-3xl); }
@@ -141,6 +141,7 @@ button, input, select, textarea { font: inherit; }
 
 /* ---------- sections ---------- */
 section { padding-top: var(--section-gap); }
+section.tight { padding-top: var(--section-gap-s); }
 .sec-head { margin-bottom: var(--space-2xl); }
 .sec-head p { color: var(--color-muted); margin-top: var(--space-sm); max-width: 56ch; font-size: var(--text-lead); line-height: 1.45; }
 
@@ -320,7 +321,7 @@ footer { border-top: var(--rule-hair) solid var(--color-rule); padding: var(--sp
   </section>
 
   <!-- QUESTIONS -->
-  <section id="questions">
+  <section id="questions" class="tight">
     <div class="container">
       <div class="sec-head">
         <h2>Questions we hear</h2>
