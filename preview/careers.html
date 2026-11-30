@@ -266,6 +266,12 @@ section:not(.close) { background: #F2F7FC; }
 .rv { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
 .rv.in { opacity: 1; transform: none; }
 .svc:hover, .ncard:hover, .step:hover { transform: translateY(-3px); box-shadow: 0 30px 54px -30px rgba(6,40,70,.42); }
+.hero { padding-bottom: 64px; }
+.pstrip { display: block; text-align: center; }
+.plabel { display: block; font: 600 12.5px/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--p-muted); }
+.pchips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+.pchip { display: inline-flex; align-items: center; gap: 9px; background: #fff; border: 1px solid color-mix(in oklab, var(--p-ink) 10%, transparent); border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 14.5px; color: var(--p-ink); box-shadow: 0 12px 26px -20px rgba(6,40,70,.35); }
+.pchip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--p-action); }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
 </style>
 
@@ -428,7 +434,7 @@ section:not(.close) { background: #F2F7FC; }
 </footer>
 
 <script>
-(function(){var els=document.querySelectorAll('.svc,.tbox,.ncard,.step,.stat,.pcard,.faq details,.custom');if(!('IntersectionObserver' in window)||!els.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*0.07+'s';io.observe(el);});})();
+(function(){var els=document.querySelectorAll('.svc,.tbox,.ncard,.step,.pcard,.faq details,.custom');if(!('IntersectionObserver' in window)||!els.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*0.07+'s';io.observe(el);});})();
 </script>
 
 </body>
