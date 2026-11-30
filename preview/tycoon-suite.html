@@ -258,6 +258,16 @@ section:not(.close) { background: #F2F7FC; }
 .step { box-shadow: 0 18px 38px -28px rgba(6,40,70,.3); }
 .faq details { border-left: 4px solid var(--p-action); }
 </style>
+<style>
+::selection { background: #0D63AB; color: #fff; }
+.hero { position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -190px; top: -190px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(13,99,171,.22), rgba(13,99,171,0) 65%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.rv { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+.rv.in { opacity: 1; transform: none; }
+.svc:hover, .ncard:hover, .step:hover { transform: translateY(-3px); box-shadow: 0 30px 54px -30px rgba(6,40,70,.42); }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+</style>
 
 </head>
 <body>
@@ -414,6 +424,10 @@ section:not(.close) { background: #F2F7FC; }
     </div>
   </div>
 </footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.svc,.tbox,.ncard,.step,.stat,.pcard,.faq details,.custom');if(!('IntersectionObserver' in window)||!els.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*0.07+'s';io.observe(el);});})();
+</script>
 
 </body>
 </html>
