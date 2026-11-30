@@ -202,10 +202,13 @@ footer { background: var(--p-inv-bg); color: var(--p-inv-ink); padding: 40px 0 2
 @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .nav__links { align-items: center; }
 .has-drop { position: relative; }
-.has-drop > a { display: inline-flex; align-items: center; gap: 5px; }
-.has-drop > a::after { content: ""; width: 7px; height: 7px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: .65; }
+.has-drop > a, .has-drop > .drop-btn { display: inline-flex; align-items: center; gap: 5px; }
+.drop-btn { font-family: var(--font-text); font-size: 14px; font-weight: 500; color: var(--p-muted); background: none; border: 0; padding: 0; cursor: pointer; transition: color .18s ease; }
+.drop-btn:hover { color: var(--p-ink); }
+.has-drop > a::after, .has-drop > .drop-btn::after { content: ""; width: 7px; height: 7px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: .65; transition: transform .25s ease; }
+.has-drop.open > .drop-btn::after { transform: rotate(225deg) translateY(-1px); opacity: 1; }
 .drop { position: absolute; top: calc(100% + 14px); left: 50%; transform: translate(-50%, 6px); min-width: 240px; background: #fff; border: 1px solid color-mix(in oklab, var(--p-ink) 9%, transparent); border-radius: 16px; box-shadow: 0 24px 50px -18px rgba(6,40,70,.28); padding: 10px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 60; }
-.has-drop:hover .drop, .has-drop:focus-within .drop { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.has-drop:hover .drop, .has-drop:focus-within .drop, .has-drop.open .drop { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
 .drop a { display: block; padding: 10px 12px; border-radius: 10px; font-size: 14.5px !important; color: var(--p-ink) !important; }
 .drop a small { display: block; color: var(--p-muted); font-size: 12.5px; margin-top: 2px; }
 .drop a:hover { background: var(--p-surface); }
@@ -296,7 +299,24 @@ header.nav.scrolled { box-shadow: 0 14px 30px -18px rgba(6,40,70,.28); }
 .sec-head h2::after { transition: transform .7s ease .2s; }
 .sec-head.rv h2::after { transform: scaleX(0); transform-origin: left center; }
 .sec-head.rv.in h2::after { transform: scaleX(1); }
-@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .hero, .hero::after { animation: none; } .sec-head.rv h2::after { transform: none; } }
+.drop { transform: translate(-50%, 14px) scale(.96); transform-origin: top center; transition: opacity .3s ease, transform .38s cubic-bezier(.22,1.25,.36,1); overflow: hidden; }
+.drop::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #4C97CF, #0D63AB); }
+.has-drop.open .drop, .has-drop:hover .drop, .has-drop:focus-within .drop { transform: translate(-50%, 0) scale(1); }
+.drop a { opacity: 0; transform: translateY(9px); transition: opacity .3s ease, transform .3s ease, background .15s ease; }
+.has-drop.open .drop a, .has-drop:hover .drop a, .has-drop:focus-within .drop a { opacity: 1; transform: none; }
+.has-drop.open .drop a:nth-child(2), .has-drop:hover .drop a:nth-child(2), .has-drop:focus-within .drop a:nth-child(2) { transition-delay: .06s; }
+.has-drop.open .drop a:nth-child(3), .has-drop:hover .drop a:nth-child(3), .has-drop:focus-within .drop a:nth-child(3) { transition-delay: .12s; }
+.has-drop.open .drop a:nth-child(4), .has-drop:hover .drop a:nth-child(4), .has-drop:focus-within .drop a:nth-child(4) { transition-delay: .18s; }
+.has-drop.open .drop a:nth-child(5), .has-drop:hover .drop a:nth-child(5), .has-drop:focus-within .drop a:nth-child(5) { transition-delay: .24s; }
+.has-drop .drop a:hover { transform: translateX(3px); }
+.ecos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 42px; }
+.eco { background: #fff; border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); border-radius: 16px; padding: 20px; box-shadow: 0 16px 34px -28px rgba(6,40,70,.35); transition: transform .2s ease, box-shadow .2s ease; }
+.eco:hover { transform: translateY(-3px); box-shadow: 0 26px 44px -26px rgba(6,40,70,.4); }
+.eco b { display: flex; align-items: center; gap: 9px; font-size: 16.5px; color: var(--p-ink); }
+.eco b::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--p-action); flex: none; }
+.eco span { display: block; color: var(--p-muted); font-size: 13.5px; margin-top: 7px; line-height: 1.45; }
+@media (max-width: 900px) { .ecos { grid-template-columns: repeat(2, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .hero, .hero::after { animation: none; } .sec-head.rv h2::after { transform: none; } .drop, .drop a { transition: none; } .drop a { opacity: 1; transform: none; } }
 </style>
 
 </head>
@@ -307,7 +327,7 @@ header.nav.scrolled { box-shadow: 0 14px 30px -18px rgba(6,40,70,.28); }
   <div class="wrap nav__in">
     <nav class="nav__links">
       <div class="has-drop">
-        <a href="crm-erp-systems.html">Services</a>
+        <button type="button" class="drop-btn" aria-expanded="false" aria-haspopup="true">Services</button>
         <div class="drop">
           <a href="crm-erp-systems.html">CRM & ERP Systems<small>Systems shaped around your workflow</small></a>
           <a href="mobile-app-development.html">Mobile App Development<small>Native Android apps for business</small></a>
@@ -317,7 +337,7 @@ header.nav.scrolled { box-shadow: 0 14px 30px -18px rgba(6,40,70,.28); }
         </div>
       </div>
       <div class="has-drop">
-        <a href="products.html">Products</a>
+        <button type="button" class="drop-btn" aria-expanded="false" aria-haspopup="true">Products</button>
         <div class="drop">
           <a href="products.html">Our Products<small>Software born from real businesses</small></a>
           <a href="tycoon-khata.html">Tycoon Khata<small>For wholesale traders and shops</small></a>
@@ -325,7 +345,7 @@ header.nav.scrolled { box-shadow: 0 14px 30px -18px rgba(6,40,70,.28); }
         </div>
       </div>
       <div class="has-drop">
-        <a href="about-us.html">Company</a>
+        <button type="button" class="drop-btn" aria-expanded="false" aria-haspopup="true">Company</button>
         <div class="drop">
           <a href="about-us.html">About Us<small>Who we are and how we work</small></a>
           <a href="careers.html">Careers<small>Build your career with us</small></a>
@@ -458,7 +478,7 @@ header.nav.scrolled { box-shadow: 0 14px 30px -18px rgba(6,40,70,.28); }
 </footer>
 
 <script>
-(function(){var els=document.querySelectorAll('.svc,.tbox,.ncard,.step,.pcard,.faq details,.custom,.sec-head');if('IntersectionObserver' in window&&els.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*0.07+'s';io.observe(el);});}var nav=document.querySelector('header.nav');if(nav){var on=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',on,{passive:true});on();}var nums=document.querySelectorAll('.stat b');if(nums.length&&'IntersectionObserver' in window){var nio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;nio.unobserve(e.target);var el=e.target,m=el.textContent.trim().match(/^(\d+)(.*)$/);if(!m)return;var end=+m[1],suf=m[2],start=end>100?end-24:0,t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1);el.textContent=Math.round(start+(end-start)*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);})},{threshold:.4});nums.forEach(function(n){nio.observe(n);});}})();
+(function(){var els=document.querySelectorAll('.svc,.tbox,.ncard,.step,.pcard,.faq details,.custom,.sec-head,.eco');if('IntersectionObserver' in window&&els.length){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*0.07+'s';io.observe(el);});}var nav=document.querySelector('header.nav');if(nav){var on=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',on,{passive:true});on();}var nums=document.querySelectorAll('.stat b');if(nums.length&&'IntersectionObserver' in window){var nio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;nio.unobserve(e.target);var el=e.target,m=el.textContent.trim().match(/^(\d+)(.*)$/);if(!m)return;var end=+m[1],suf=m[2],start=end>100?end-24:0,t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1);el.textContent=Math.round(start+(end-start)*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);})},{threshold:.4});nums.forEach(function(n){nio.observe(n);});}var dds=document.querySelectorAll('.has-drop');function closeDds(){dds.forEach(function(o){o.classList.remove('open');var b=o.querySelector('.drop-btn');if(b)b.setAttribute('aria-expanded','false');});}dds.forEach(function(dd){var btn=dd.querySelector('.drop-btn');if(!btn)return;btn.addEventListener('click',function(e){e.stopPropagation();var was=dd.classList.contains('open');closeDds();if(!was){dd.classList.add('open');btn.setAttribute('aria-expanded','true');}});});document.addEventListener('click',closeDds);document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDds();});})();
 </script>
 
 </body>
